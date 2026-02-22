@@ -4,6 +4,7 @@ Entry point for configuring and running the bot.
 
 import sys
 import logging
+from pathlib import Path
 
 from config import (
     AppConfig,
@@ -38,7 +39,8 @@ OBS_DEVICE_INDEX = -1  # -1 to use device name instead
 OBS_DEVICE_NAME = "OBS Virtual Camera"
 
 # YOLO model settings
-YOLO_WEIGHTS = "./yolov8/cs2_yolov8m_640_augmented_v4.pt"
+# Combined model trained from models/arena_v3.ipynb
+YOLO_WEIGHTS = "./models/best.pt"
 CONFIDENCE_THRESHOLD = 0.7
 IOU_THRESHOLD = 0.2
 DETECTOR_CLASSES = ["enemy"]
@@ -183,12 +185,18 @@ def main() -> int:
     logger.info("=" * 50)
     logger.info(f"Window: {config.window_title}")
     logger.info(f"Grabber: {config.grabber_type}")
+    logger.info(f"Weights: {config.detector.weights_path}")
     logger.info(f"FOV: {config.fov.horizontal}° x {config.fov.vertical}°")
     logger.info(f"x360: {config.fov.x360}")
     logger.info("=" * 50)
     logger.info(f"Activation: CAPS LOCK")
     logger.info(f"Exit: Ctrl+Q")
     logger.info("=" * 50)
+    if not Path(config.detector.weights_path).exists():
+        logger.warning(
+            f"Weights file not found at '{config.detector.weights_path}'. "
+            "Place your model there or update YOLO_WEIGHTS in run.py"
+        )
 
     bot = CS2Bot(config)
     return bot.run()

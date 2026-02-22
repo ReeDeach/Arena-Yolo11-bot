@@ -16,3 +16,12 @@ For now, you'll have to figure it out on your own — there’s no documentation
 The archive contains various scripts for auto-aiming and detecting.
 
 It also includes different generations of models for the Yolov7 and Yolov8 neural networks (including those for semi-automatic generation).
+
+## Custom model location
+
+Runtime is configured to load weights from:
+
+`./models/best.pt`
+
+If you trained your combined model in `models/arena_v3.ipynb`, keep the exported
+weights at that path or update `YOLO_WEIGHTS` in `run.py`.

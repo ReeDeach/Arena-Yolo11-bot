@@ -64,7 +64,7 @@ class FOVConfig:
 class DetectorConfig:
     """Object detection configuration."""
     type: DetectorType = DetectorType.YOLOV8
-    weights_path: str = "./yolov8/best.pt"
+    weights_path: str = "./models/best.pt"
     confidence_threshold: float = 0.7
     iou_threshold: float = 0.2
 
